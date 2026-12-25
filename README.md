@@ -12,6 +12,34 @@ Où se concentrent les commandes et comment évolue la vitesse des livreurs au f
 
 ![Répartition géographique des livraisons](resultats/10_02_carte_livraisons.png)
 
+## Architecture et préparation des données
+
+```mermaid
+flowchart TD
+    A["Catalogue produits"] --> E["Lignes de commande · prix × quantité"]
+    B["Journal des commandes"] --> E
+    B --> F["Cycle et tentatives par commande"]
+    C["Traces GPS mensuelles"] --> G["Sessions de livraison par livreur et jour"]
+    F --> H["Rattachement temporel des événements"]
+    G --> H
+    E --> I["Agrégats ventes et clients"]
+    H --> I
+    D["Communes · CSV / GeoJSON"] --> J["Rattachement géographique"]
+    I --> J
+    H --> J
+    J --> K["Cartes, heatmaps et rapport de vérification"]
+```
+
+| Transformation | Justification métier |
+| --- | --- |
+| Schémas Spark explicites et identifiant véhicule extrait du chemin GPS | Stabiliser les types et relier les traces au bon véhicule. |
+| Calcul du montant par ligne puis agrégation par commande | Conserver une unité financière unique, indépendamment des tentatives. |
+| Fenêtres temporelles par livreur et par jour | Isoler les épisodes de livraison et éviter de relier deux journées. |
+| Jointure sur livreur, jour et intervalle de livraison | Rattacher les événements signés ou échoués au bon épisode. |
+| Position moyenne des livraisons signées puis commune la plus proche | Produire une vue géographique des clients et des livraisons. |
+
+**Contrôles qualité.** Le [rapport enregistré](resultats/verification_notebook.json) contient 12 contrôles : unicité et complétude client, conservation des commandes et du chiffre d’affaires, rattachement exhaustif et sans doublon des événements, cohérence des communes et des taux, segmentation et conservation des signatures cartographiées. Tous sont réussis dans le résultat sauvegardé ; aucun nouveau calcul n’est revendiqué.
+
 ## Du journal de bord à la carte
 
 Une commande peut donner lieu à plusieurs tentatives. Pour mesurer le chiffre d’affaires, il faut compter chaque commande une seule fois. Pour analyser les déplacements, chaque tentative compte.
