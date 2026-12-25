@@ -18,8 +18,16 @@ Une commande peut donner lieu à plusieurs tentatives. Pour mesurer le chiffre d
 
 Le notebook vérifie que les jointures conservent les commandes et le chiffre d’affaires, puis que chaque événement de livraison ou d’échec est rattaché une seule fois. Les 8 000 clients ont une position dans le résultat enregistré.
 
+## Comparer les rythmes de livraison
+
+| [Volume de commandes](resultats/10_01_heatmap_commandes.png) | [Vitesse des véhicules](resultats/10_03_heatmap_vitesses.png) |
+| --- | --- |
+| ![Carte de chaleur des commandes](resultats/10_01_heatmap_commandes.png) | ![Carte de chaleur des vitesses](resultats/10_03_heatmap_vitesses.png) |
+
+Pour explorer un pic de demande, repérer le créneau sur la première figure, puis relever la vitesse mesurée sur la seconde. Chaque figure possède sa propre échelle de couleurs.
+
 ## Reproduire l’analyse
 
-Ouvrir le notebook dans un environnement PySpark et renseigner les chemins des fichiers CSV du catalogue, des commandes, des communes et des traces GPS mensuelles. Le traitement lit les fichiers accessibles à Spark sans connexion utilisateur applicative.
+Ouvrir le notebook dans un environnement PySpark et renseigner les chemins des fichiers CSV du catalogue, des commandes, des communes et des traces GPS mensuelles.
 
 Les [graphiques](resultats/) et le rapport de vérification se consultent directement sur GitHub.
